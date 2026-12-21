@@ -2,6 +2,8 @@
 
 A desktop app for tracking the LeetCode problems I've solved — built with Java and JavaFX.
 
+![Leetlog screenshot](docs/screenshot.png)
+
 ## What it does
 
 - Keeps a list of solved problems: number, title, difficulty, topics, date solved, time/space complexity, and free-text notes.
@@ -36,3 +38,7 @@ mvn javafx:run
 or, from IntelliJ, run the `Launcher` class (running `MainApp` directly triggers a "JavaFX runtime components are missing" error due to how the JVM launcher checks classes that extend `Application` directly).
 
 `problems.json` is not committed to this repo (see `.gitignore`) — it's a personal, ever-changing data file rather than source code. The app creates/seeds it automatically on first run if it doesn't exist.
+
+## Editing the data directly
+
+Since everything is stored in one plain `problems.json` file, it can also be edited outside the app — including by an AI assistant with file access, to add or update several problems at once instead of going through the Add/Edit dialog one by one. The file just needs to stay valid JSON matching the existing shape (a `topics` list and a `problems` list), and the app should be closed while it's being edited directly, so it doesn't get overwritten on the next save.
