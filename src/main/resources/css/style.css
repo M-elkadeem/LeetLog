@@ -1,0 +1,72 @@
+/*
+ * Minimal, intentional styling -- not a theme framework. You said this is
+ * only for your own use but you still want it to look decent; this file
+ * is the whole "look decent" budget: a background tint, readable spacing,
+ * and a visual cue (green/orange text) for the two flags that matter most
+ * at a glance (optimal pending, needs review) instead of digging through
+ * columns to find them.
+ */
+
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+}
+
+.toolbar-bar {
+    -fx-padding: 10;
+    -fx-spacing: 8;
+    -fx-background-color: #202b38;
+}
+
+.toolbar-bar .button {
+    -fx-background-color: #2f3e50;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-padding: 6 12 6 12;
+}
+
+.toolbar-bar .button:hover {
+    -fx-background-color: #3d5068;
+}
+
+.filter-bar {
+    -fx-padding: 8 10 8 10;
+    -fx-spacing: 10;
+    -fx-background-color: #e8ecf1;
+    -fx-alignment: center-left;
+}
+
+.table-view {
+    -fx-background-color: white;
+}
+
+.stats-bar {
+    -fx-padding: 8 10 8 10;
+    -fx-spacing: 18;
+    -fx-background-color: #202b38;
+}
+
+.stats-bar .label {
+    -fx-text-fill: #d8e0e8;
+}
+
+.stats-value {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.pending-flag {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: bold;
+}
+
+.review-flag {
+    -fx-text-fill: #d68910;
+    -fx-font-weight: bold;
+}
+
+.dialog-error {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: bold;
+}

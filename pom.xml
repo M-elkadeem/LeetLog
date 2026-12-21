@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.yourname</groupId>
+    <artifactId>leetcode-tracker</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>21.0.2</javafx.version>
+    </properties>
+
+    <dependencies>
+        <!--
+          Gson: chosen over Jackson for a project this size because it needs
+          almost no setup (no annotations, no ObjectMapper config). Spring
+          Boot later wires Jackson in via jackson-datatype-jsr310 for the
+          same LocalDate problem solved by hand in LocalDateAdapter.
+        -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+
+        <!--
+          JavaFX, phase 2. Each javafx-* artifact on Maven Central is
+          published per-OS (there is no single "works everywhere" jar -
+          it bundles native graphics bits). The "win" classifier below is
+          hardcoded because you're building on Windows; if you ever build
+          this on Mac or Linux too, you'd switch this to "mac"/"linux" (or
+          pull in the os-maven-plugin to pick it automatically) - not
+          worth that extra moving part for a single-machine personal
+          project.
+          javafx-controls pulls in javafx-base and javafx-graphics
+          transitively, so those don't need to be listed separately.
+        -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>win</classifier>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+              Why a special plugin just to RUN this, instead of `mvn exec:java`:
+              JavaFX's module system wants its native/platform jars on the
+              module path, not just the classpath, or you get a
+              "JavaFX runtime components are missing" error at startup even
+              though the dependency is right there in pom.xml. This plugin
+              knows how to launch a JavaFX app correctly; `mvn javafx:run`
+              is the command you'll actually use day to day.
+            -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.yourname.leetcodetracker.ui.MainApp</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
